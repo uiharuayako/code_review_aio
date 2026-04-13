@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}平台总览{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>AI代码检视平台总览</h1>
+    <p>运行中任务：<strong>{{ total_running }}</strong></p>
+</div>
+
+<div class="card">
+    <h2>任务状态统计</h2>
+    <ul>
+        {% for item in status_counts %}
+            <li>{{ item.status }}：{{ item.total }}</li>
+        {% empty %}
+            <li>暂无任务</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>问题状态统计</h2>
+    <ul>
+        {% for item in result_summary %}
+            <li>{{ item.status }}：{{ item.total }}</li>
+        {% empty %}
+            <li>暂无问题</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>最近任务</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>任务ID</th>
+            <th>项目</th>
+            <th>范围</th>
+            <th>目标</th>
+            <th>状态</th>
+            <th>阶段</th>
+            <th>说明</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for task in latest_tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.review_request.project_key }}</td>
+            <td>{{ task.review_request.scope }}</td>
+            <td>{% if task.review_request.scope == "branch" %}{{ task.review_request.source_branch }}{% else %}MR {{ task.review_request.mr_id }}{% endif %}</td>
+            <td><span class="tag">{{ task.status }}</span></td>
+            <td>{{ task.stage }}</td>
+            <td>{{ task.progress_message }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">暂无任务</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

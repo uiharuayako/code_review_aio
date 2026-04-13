@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}任务队列{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>任务队列</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>任务ID</th>
+            <th>项目</th>
+            <th>范围</th>
+            <th>目标</th>
+            <th>分支</th>
+            <th>状态</th>
+            <th>阶段</th>
+            <th>优先级</th>
+            <th>更新时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.review_request.project_key }}</td>
+            <td>{{ task.review_request.scope }}</td>
+            <td>{% if task.review_request.scope == "branch" %}{{ task.review_request.source_branch }}{% else %}MR {{ task.review_request.mr_id }}{% endif %}</td>
+            <td>{{ task.review_request.source_branch }} → {{ task.review_request.target_branch }}</td>
+            <td>{{ task.status }}</td>
+            <td>{{ task.stage }}</td>
+            <td>{{ task.priority }}</td>
+            <td>{{ task.updated_at }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">暂无任务</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

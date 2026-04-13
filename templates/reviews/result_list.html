@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}检视结果{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>检视结果</h1>
+    <form method="get">
+        <select name="scope">
+            <option value="">全部范围</option>
+            {% for value, label in scope_choices %}
+                <option value="{{ value }}" {% if request.GET.scope == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="mr_id" placeholder="MR ID" value="{{ request.GET.mr_id }}">
+        <input type="text" name="branch_name" placeholder="分支名" value="{{ request.GET.branch_name }}">
+        <select name="status">
+            <option value="">全部状态</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">筛选</button>
+    </form>
+</div>
+<div class="card">
+    <table>
+        <thead>
+        <tr>
+            <th>项目</th>
+            <th>范围</th>
+            <th>目标</th>
+            <th>规则</th>
+            <th>文件</th>
+            <th>函数</th>
+            <th>状态</th>
+            <th>详情</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for result in results %}
+        <tr>
+            <td>{{ result.project_key }}</td>
+            <td>{% if result.branch_name %}branch{% else %}mr{% endif %}</td>
+            <td>{% if result.branch_name %}{{ result.branch_name }}{% else %}MR {{ result.mr_id }}{% endif %}</td>
+            <td>{% if result.rule_item %}{{ result.rule_item.rule_id }}{% endif %}</td>
+            <td>{{ result.file_path }}:{{ result.start_line }}</td>
+            <td>{{ result.function_name }}</td>
+            <td>{{ result.status }}</td>
+            <td><a href="/reviews/results/{{ result.id }}/">查看</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">暂无结果</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

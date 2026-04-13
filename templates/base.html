@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}AI代码检视平台{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fa; color: #1f2937; }
+        header { background: #111827; color: white; padding: 16px 24px; }
+        nav a { color: white; margin-right: 16px; text-decoration: none; }
+        main { padding: 24px; }
+        .card { background: white; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e5eefc; color: #1d4ed8; font-size: 12px; }
+        textarea { width: 100%; min-height: 100px; }
+        select, input, button { padding: 8px; margin-right: 8px; }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">总览</a>
+        <a href="/reviews/tasks/">任务队列</a>
+        <a href="/reviews/results/">检视结果</a>
+        {% if request.user.is_authenticated %}
+        <span>当前用户：{{ request.user }}</span>
+        <a href="/accounts/logout/">退出</a>
+        {% else %}
+        <a href="/accounts/login/">登录</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% if messages %}
+        <div class="card">
+            {% for message in messages %}
+                <div>{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
